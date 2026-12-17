@@ -1,686 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="description" content="Portfolio of Abdurrahman Yusuf — Electrical & Electronics Engineer. Embedded AI, autonomous UAVs, power electronics, custom PCBs and competition robotics."/>
-<meta name="theme-color" content="#0a0a0f"/>
-<title>Abdurrahman Yusuf — Project Portfolio</title>
-<link rel="icon" type="image/png" href="images/favicon.png"/>
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<title>Abdurrahman Yusuf — Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Abdurrahman Yusuf, electrical and electronics engineer: automotive ECU test and validation, embedded AI, autonomous UAV software and power electronics.">
+<meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Abdurrahman Yusuf — Engineering Portfolio">
+<meta property="og:description" content="Portfolio of Abdurrahman Yusuf, electrical and electronics engineer: automotive ECU test and validation, embedded AI, autonomous UAV software and power electronics.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/InterDisplay-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-
-<!-- boot overlay -->
-<div id="boot" aria-hidden="true">
-  <div class="boot-inner">
-    <div class="boot-log">
-      <div class="bl">&gt; POST // POWER-ON SELF TEST ..... <b class="ok">PASS</b></div>
-      <div class="bl">&gt; LOADING MODULE [PORTFOLIO v2.0] <b class="ok">OK</b></div>
-      <div class="bl">&gt; SIGNAL LOCK 5.00V .............. <b class="accent">ACQUIRED</b></div>
-    </div>
-    <div class="boot-sweep"></div>
-  </div>
-</div>
-
-<!-- fixed layers -->
-<canvas id="circuit" aria-hidden="true"></canvas>
-<div class="grid-overlay" aria-hidden="true"></div>
-<div id="cursor-dot" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"></div>
-<div id="progress" aria-hidden="true"><span></span></div>
-
-<aside id="hud" aria-hidden="true">
-  <div class="hud-row">
-    <span class="hud-label">SIG</span>
-    <span class="hud-bars"><i></i><i></i><i></i><i></i><i></i></span>
-    <span id="hud-volt">0.00V</span>
-  </div>
-  <div class="hud-row">
-    <span class="hud-label">SEC</span>
-    <span id="hud-sec">HOME</span>
-  </div>
-</aside>
-
-<nav id="rail" aria-label="Section navigation">
-  <button class="rail-dot" data-target="top" aria-label="Home"><span class="rail-label">HOME</span></button>
-  <button class="rail-dot" data-target="anadolu-isuzu" aria-label="ECU Validation — Anadolu Isuzu"><span class="rail-label">00 ISUZU</span></button>
-  <button class="rail-dot" data-target="soundwear" aria-label="SoundWear-AI"><span class="rail-label">01 SOUNDWEAR-AI</span></button>
-  <button class="rail-dot" data-target="alpagu" aria-label="Alpagu"><span class="rail-label">02 ALPAGU</span></button>
-  <button class="rail-dot" data-target="pla-kubbe" aria-label="PLA Kubbe"><span class="rail-label">03 PLA KUBBE</span></button>
-  <button class="rail-dot" data-target="gauss-rifle" aria-label="Gauss Rifle"><span class="rail-label">04 GAUSS RIFLE</span></button>
-  <button class="rail-dot" data-target="fingerprint" aria-label="Student Attendance System"><span class="rail-label">05 ATTENDANCE</span></button>
-</nav>
-
-<!-- lightbox -->
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
-  <div class="lb-backdrop"></div>
-  <span id="lb-counter"></span>
-  <button id="lb-close" aria-label="Close image viewer">&#x2715;</button>
-  <button id="lb-prev" aria-label="Previous image">&#8592;</button>
-  <figure class="lb-stage">
-    <img id="lb-img" src="" alt=""/>
-    <div class="lb-spinner"></div>
-    <figcaption id="lb-cap"></figcaption>
-  </figure>
-  <button id="lb-next" aria-label="Next image">&#8594;</button>
-</div>
-
-<nav id="navbar">
-  <div class="nav-logo">AY.<span class="blink">_</span></div>
-  <div class="nav-links">
-    <a href="#projects">Projects</a>
-    <a href="https://www.linkedin.com/in/abdurrahman-yusuf/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="nav-cta" href="mailto:abdurrahmanyusuf269@gmail.com">Contact</a>
-  </div>
-</nav>
-
-<header class="hero" id="top" data-sec="HOME">
-  <div class="hero-inner">
-    <div class="badge hi" style="--d:0ms" data-plx="0.16">Engineering Portfolio · 2026</div>
-    <h1 class="hero-name" data-plx="0.10">
-      <span class="hn-line" data-char-base="0">Abdurrahman</span>
-      <span class="hn-line accent" data-char-base="11">Yusuf</span>
-    </h1>
-    <div class="wave-wrap" data-plx="0.20" aria-hidden="true">
-      <svg viewBox="0 0 820 74" preserveAspectRatio="none">
-        <path id="wave-glow" d="M 0 37 L 820 37" vector-effect="non-scaling-stroke"/>
-        <path id="wave-path" d="M 0 37 L 820 37" vector-effect="non-scaling-stroke"/>
-      </svg>
-      <div class="wave-dot"></div>
-    </div>
-    <p class="hero-subtitle hi" style="--d:900ms" data-plx="0.06">
-      <strong>Electrical &amp; Electronics Engineer</strong> with a double major in Industrial Engineering and a minor in Mechanical Engineering at Gaziantep University.
-      I build end-to-end engineering systems — from embedded AI and custom PCBs to autonomous flight software and competition robotics.
-    </p>
-    <div class="hero-creds hi" style="--d:1150ms" data-plx="0.04">
-      <span class="hero-cred" style="--i:0">B.Sc. Electrical &amp; Electronics Eng.</span>
-      <span class="hero-cred" style="--i:1">Double Major · Industrial Eng.</span>
-      <span class="hero-cred" style="--i:2">Minor · Mechanical Eng.</span>
-      <span class="hero-cred" style="--i:3">Gaziantep University</span>
-    </div>
-    <div class="hero-contact hi" style="--d:1350ms" data-plx="0.03">
-      <a class="contact-btn primary" href="#projects">View Projects</a>
-      <a class="contact-btn" href="mailto:abdurrahmanyusuf269@gmail.com">abdurrahmanyusuf269@gmail.com</a>
-      <button class="copy-chip" data-copy="abdurrahmanyusuf269@gmail.com" aria-label="Copy email address">[ COPY ]</button>
-      <a class="contact-btn" href="https://www.linkedin.com/in/abdurrahman-yusuf/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="contact-btn" href="tel:+905522653153">+90 552 265 31 53</a>
-    </div>
-    <div class="hero-stats hi" style="--d:1550ms">
-      <div class="stat">
-        <div class="stat-num"><span data-count="6" data-pad="2">06</span></div>
-        <div class="stat-label">Engineering Projects Documented</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num"><span class="dim">1&hairsp;/&hairsp;</span><span data-count="233">233</span></div>
-        <div class="stat-label">Graduation Project Ranking · 1st Place</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num"><span data-count="95.9" data-dec="1">95.9</span><span class="unit">%</span></div>
-        <div class="stat-label">SoundWear-AI Model Training Accuracy</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num"><span data-count="2" data-pad="2">02</span></div>
-        <div class="stat-label">TEKNOFEST Competition Programs</div>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-hint hi" style="--d:2100ms">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="Abdurrahman Yusuf">A. Yusuf</a>
+    <nav aria-label="Primary"><a href="#work">Work</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+    <a class="lang" href="https://ansoq.github.io/portfoyu-2026-a9x7k2/index_tr.html" hreflang="tr" lang="tr">Türkçe</a>
   </div>
 </header>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="ticker-track">
-    <span class="ticker-item">ESP32-S3</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">Edge Impulse</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">TensorFlow Lite</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">KiCad · PCB Design</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">SOLIDWORKS</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">PX4 SITL</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">ROS 2 Humble</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">Gazebo Garden</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">YOLO + TensorRT</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">Jetson Orin NX</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">CAN / LIN</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">UDS / XCP · J1939</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">MATLAB / Simulink</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">Python</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">Power Electronics</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">18650 Pack Design</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">Arduino · RFID</span><span class="ticker-sep">//</span>
-    <span class="ticker-item">Embedded AI</span><span class="ticker-sep">//</span>
+<main id="top">
+<section class="hero wrap">
+  <p class="eyebrow">Engineering portfolio · 2026</p>
+  <h1><span>Abdurrahman</span> <span>Yusuf</span></h1>
+  <div class="hero-row">
+    <p class="role">Electrical &amp; Electronics Engineer</p>
+    <p class="statement">Software test and validation for automotive ECUs, backed by hands-on embedded, hardware and UAV engineering.</p>
   </div>
+  <dl class="meta"><div><dt>Education</dt><dd>B.Sc. Electrical & Electronics Eng., Gaziantep University<br>Double major Industrial Eng. · Minor Mechanical Eng.<br>M.Sc. Electronics Eng. (thesis), Istanbul Technical University, 2026–2028</dd></div><div><dt>Based in</dt><dd>Istanbul, Türkiye</dd></div><div><dt>Recognition</dt><dd>1st of 233 graduation projects · TEKNOFEST 2026 Combat UAV finalist</dd></div></dl>
+</section>
+
+<section class="wrap work" id="work" data-section>
+  <div class="sec-head"><h2>Selected work</h2><p>Six projects across ECU validation, embedded AI, autonomous UAVs, power electronics and biometrics. Each combines design, software and hands-on integration.</p></div>
+  <ol class="index"><li><a href="#isuzu"><span class="i-num">00</span><span class="i-title"><b>ECU Validation Automation</b><small>Requirements-based test and validation workflow for ECU software verification</small></span><span class="i-ctx">Anadolu Isuzu</span><span class="i-per">Feb – Dec 2026</span><svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="#soundwear"><span class="i-num">01</span><span class="i-title"><b>SoundWear-AI</b><small>Wearable directional sound awareness device for the hearing impaired</small></span><span class="i-ctx">Graduation project</span><span class="i-per">Oct 2025 – Jan 2026</span><svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="#alpagu"><span class="i-num">02</span><span class="i-title"><b>Alpagu</b><small>Fixed-wing combat UAV, autonomous software stack and simulation</small></span><span class="i-ctx">TEKNOFEST 2026 Combat UAV</span><span class="i-per">Aug 2025 – Aug 2026</span><svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="#plakubbe"><span class="i-num">03</span><span class="i-title"><b>PLA Kubbe</b><small>Autonomous air defense system</small></span><span class="i-ctx">TEKNOFEST 2025</span><span class="i-per">Oct 2024 – Jul 2025</span><svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="#gauss"><span class="i-num">04</span><span class="i-title"><b>Gauss Rifle</b><small>Multi-stage electromagnetic coilgun</small></span><span class="i-ctx">Course project</span><span class="i-per">Feb – Jun 2025</span><svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="#attendance"><span class="i-num">05</span><span class="i-title"><b>Student Attendance System</b><small>Fingerprint attendance with RFID and Bluetooth</small></span><span class="i-ctx">Course project</span><span class="i-per">Oct 2024 – Jan 2025</span><svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li></ol>
+  <article class="case" id="isuzu" data-section>
+<header class="case-head">
+<div class="case-side"><span class="num">00</span><span class="period">Feb – Dec 2026</span><dl class="kv"><dt>Role</dt><dd>Software Test &amp; Validation Engineer (long-term intern), Kocaeli, Türkiye</dd></dl></div>
+<div class="case-main"><p class="ctx">Anadolu Isuzu</p><h3>ECU Validation Automation</h3><p class="sub">Requirements-based test and validation workflow for ECU software verification</p><p class="lede">At Anadolu Isuzu I designed a pipeline that turns functional requirements into test scenarios, automated Python baselines and standard SUMS validation reports. It was adopted by the team and replaced a largely manual workflow.</p></div>
+</header>
+<ul class="facts"><li><strong>1–1.5 days → &lt;1 h</strong><span>validation effort per function block</span></li><li><strong>MIL · SiL · HiL</strong><span>plus on-vehicle ECU validation</span></li><li><strong>Adopted</strong><span>as the Software Test &amp; Validation team’s standard workflow</span></li></ul>
+<div class="case-body">
+<div class="stack"><h4>Stack</h4><ul><li>Python</li><li>MATLAB/Simulink</li><li>Stateflow</li><li>ActiGraph/STRATON</li><li>CAN / LIN / J1939</li><li>UDS / XCP</li><li>CANoe / CAPL</li><li>SUMS / UN R156</li></ul></div>
+<dl class="items"><div><dt>Validation pipeline</dt><dd>Extracts ECU logic from requirements, builds Python reference models, auto-generates boundary and edge-case scenarios and compares them with software output for pass/fail verdicts and failure traceability.</dd></div><div><dt>Platforms and tools</dt><dd>MIL/SiL, HIL (ECU bench) and on-vehicle validation on several commercial vehicle platforms covering Cruise Control, BTMS, TPMS, door systems and body control modules, on TTC580 real-time hardware and instrument-cluster hardware.</dd></div><div><dt>Process</dt><dd>Worked in the V-model to ASPICE, ISO 26262 and UN R156 (SUMS): requirement traceability matrix, software release notes, Pre-Release/Validation, Compatibility, Functional Dependency and Failure Impact reports. Logged Azure DevOps open points on requirement inconsistencies and regulation conflicts, and supported the production line and Quality department.</dd></div><div><dt>Reporting tool</dt><dd>Built an automated SUMS pre-release reporting tool that generates standardized .docx reports straight from test outputs.</dd></div><div><dt>Diagnostics</dt><dd>CAN, LIN, Automotive Ethernet, J1939, XCP, CCP and UDS with CANoe, CANalyzer, CAPL and PCAN; analysed CAN error-frame structures for ECU fault diagnosis.</dd></div><div><dt>Research and tooling</dt><dd>Benchmarked EV and diesel range-estimation algorithms. Used agentic AI and AI-assisted workflows for test scripts, code review and validation tooling.</dd></div></dl>
 </div>
+<div class="gallery single" data-gallery="isuzu">
+<div class="grid">
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/isuzu-01.webp" data-cap="End-to-end validation pipeline: requirements documents, Python baseline, auto-generated test cases, MATLAB/Simulink simulation, SUMS-compliant pass/fail reports" aria-label="End-to-end validation pipeline: requirements documents, Python baseline, auto-generated test cases, MATLAB/Simulink simulation, SUMS-compliant pass/fail reports"><img src="images/thumbs/isuzu-01.webp" width="800" height="507" alt="End-to-end validation pipeline: requirements documents, Python baseline, auto-generated test cases, MATLAB/Simulink simulation, SUMS-compliant pass/fail reports" loading="lazy" decoding="async"></button><figcaption>End-to-end validation pipeline: requirements documents, Python baseline, auto-generated test cases, MATLAB/Simulink simulation, SUMS-compliant pass/fail reports</figcaption></figure>
+</div>
+</div>
+</article>
+<article class="case" id="soundwear" data-section>
+<header class="case-head">
+<div class="case-side"><span class="num">01</span><span class="period">Oct 2025 – Jan 2026</span><dl class="kv"><dt>Role</dt><dd>Project owner, developer and researcher</dd></dl></div>
+<div class="case-main"><p class="ctx">Graduation project</p><h3>SoundWear-AI</h3><p class="sub">Wearable directional sound awareness device for the hearing impaired</p><p class="lede">A neck-worn device that converts the direction of environmental sound into directional vibration. Four microphones and four motors, all inference on the device with no cloud dependency. Recognised by the university president and the governor, featured on TRT HABER and GRT TV, and supported for a patent application.</p></div>
+</header>
+<ul class="facts"><li><strong>1st of 233</strong><span>graduation projects, 11 departments</span></li><li><strong>95.9%</strong><span>training accuracy, ~90% live on device</span></li><li><strong>300 ms</strong><span>end-to-end latency, 14 h battery life</span></li></ul>
+<div class="case-body">
+<div class="stack"><h4>Stack</h4><ul><li>ESP32-S3</li><li>Edge Impulse</li><li>TensorFlow Lite</li><li>KiCad</li><li>SOLIDWORKS</li><li>TPU printing</li></ul></div>
+<dl class="items"><div><dt>Classification</dt><dd>Trained a lightweight sound classifier with Edge Impulse and TensorFlow Lite and deployed it on the ESP32-S3: 95.9% training accuracy and up to 90% live accuracy.</dd></div><div><dt>Localization</dt><dd>Designed a peak-RMS tracking method over a 250 ms sliding window across the microphone array, raising directional accuracy from about 60% to over 90%.</dd></div><div><dt>Hardware</dt><dd>Custom PCB integrating the ESP32-S3, two DRV8825 drivers, four MEMS microphones and four vibration motors; full assembly and bring-up.</dd></div><div><dt>Mechanical</dt><dd>Full wearable modelled in SOLIDWORKS and prototyped in flexible TPU for comfort and durability.</dd></div><div><dt>Performance</dt><dd>Latency as low as 300 ms, up to 14 hours on a USB-C charge, and 8+ hours of stability testing without a runtime crash.</dd></div></dl>
+</div>
+<div class="gallery" data-gallery="sw">
+<h4>Figures <span>12</span></h4>
+<div class="grid">
+<figure class="fig"><button type="button" class="zoom" data-full="images/full/soundwear-01.webp" data-cap="Final product (AI-generated), wearable in use" aria-label="Final product (AI-generated), wearable in use"><img src="images/thumbs/soundwear-01.webp" width="800" height="500" alt="Final product (AI-generated), wearable in use" loading="lazy" decoding="async"></button><figcaption>Final product (AI-generated), wearable in use</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/soundwear-02.webp" data-cap="System block diagram" aria-label="System block diagram"><img src="images/thumbs/soundwear-02.webp" width="537" height="550" alt="System block diagram" loading="lazy" decoding="async"></button><figcaption>System block diagram</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/soundwear-03.webp" data-cap="SOLIDWORKS, top isometric view" aria-label="SOLIDWORKS, top isometric view"><img src="images/thumbs/soundwear-03.webp" width="800" height="492" alt="SOLIDWORKS, top isometric view" loading="lazy" decoding="async"></button><figcaption>SOLIDWORKS, top isometric view</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/soundwear-04.webp" data-cap="SOLIDWORKS, multi-mic and multi-motor layout" aria-label="SOLIDWORKS, multi-mic and multi-motor layout"><img src="images/thumbs/soundwear-04.webp" width="800" height="578" alt="SOLIDWORKS, multi-mic and multi-motor layout" loading="lazy" decoding="async"></button><figcaption>SOLIDWORKS, multi-mic and multi-motor layout</figcaption></figure>
+<figure class="fig"><button type="button" class="zoom" data-full="images/full/soundwear-05.webp" data-cap="TPU prototype, internal frame and outer shell" aria-label="TPU prototype, internal frame and outer shell"><img src="images/thumbs/soundwear-05.webp" width="800" height="600" alt="TPU prototype, internal frame and outer shell" loading="lazy" decoding="async"></button><figcaption>TPU prototype, internal frame and outer shell</figcaption></figure>
+<figure class="fig"><button type="button" class="zoom" data-full="images/full/soundwear-06.webp" data-cap="TPU prototype, assembled case" aria-label="TPU prototype, assembled case"><img src="images/thumbs/soundwear-06.webp" width="800" height="600" alt="TPU prototype, assembled case" loading="lazy" decoding="async"></button><figcaption>TPU prototype, assembled case</figcaption></figure>
+<figure class="fig contain extra"><button type="button" class="zoom" data-full="images/full/soundwear-07.webp" data-cap="Schematic, ESP32-S3 with dual DRV8825 drivers (KiCad)" aria-label="Schematic, ESP32-S3 with dual DRV8825 drivers (KiCad)"><img src="images/thumbs/soundwear-07.webp" width="800" height="349" alt="Schematic, ESP32-S3 with dual DRV8825 drivers (KiCad)" loading="lazy" decoding="async"></button><figcaption>Schematic, ESP32-S3 with dual DRV8825 drivers (KiCad)</figcaption></figure>
+<figure class="fig contain extra"><button type="button" class="zoom" data-full="images/full/soundwear-08.webp" data-cap="PCB layout, two-layer board (KiCad)" aria-label="PCB layout, two-layer board (KiCad)"><img src="images/thumbs/soundwear-08.webp" width="800" height="402" alt="PCB layout, two-layer board (KiCad)" loading="lazy" decoding="async"></button><figcaption>PCB layout, two-layer board (KiCad)</figcaption></figure>
+<figure class="fig extra"><button type="button" class="zoom" data-full="images/full/soundwear-09.webp" data-cap="Manufactured PCB with components" aria-label="Manufactured PCB with components"><img src="images/thumbs/soundwear-09.webp" width="800" height="600" alt="Manufactured PCB with components" loading="lazy" decoding="async"></button><figcaption>Manufactured PCB with components</figcaption></figure>
+<figure class="fig contain extra"><button type="button" class="zoom" data-full="images/full/soundwear-10.webp" data-cap="Edge Impulse training and validation, 95.9% accuracy" aria-label="Edge Impulse training and validation, 95.9% accuracy"><img src="images/thumbs/soundwear-10.webp" width="800" height="385" alt="Edge Impulse training and validation, 95.9% accuracy" loading="lazy" decoding="async"></button><figcaption>Edge Impulse training and validation, 95.9% accuracy</figcaption></figure>
+<figure class="fig contain extra"><button type="button" class="zoom" data-full="images/full/soundwear-11.webp" data-cap="Validation confusion matrix" aria-label="Validation confusion matrix"><img src="images/thumbs/soundwear-11.webp" width="702" height="225" alt="Validation confusion matrix" loading="lazy" decoding="async"></button><figcaption>Validation confusion matrix</figcaption></figure>
+<figure class="fig extra"><button type="button" class="zoom" data-full="images/full/soundwear-12.webp" data-cap="Final product (AI-generated)" aria-label="Final product (AI-generated)"><img src="images/thumbs/soundwear-12.webp" width="708" height="440" alt="Final product (AI-generated)" loading="lazy" decoding="async"></button><figcaption>Final product (AI-generated)</figcaption></figure>
+</div>
+<button type="button" class="more" data-more data-more-label="Show all (12)" data-less-label="Show fewer" aria-expanded="false">Show all (12)</button>
+</div>
+<div class="links"><h4>Documents & media</h4><ul><li><a href="https://www.linkedin.com/posts/mustafa-bayram-88300a64_ugcPost-7427356191409905664--1da?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADUTgk8BfRA5XY7hS76_G4Ea4qPnxFjqySc" target="_blank" rel="noopener noreferrer">TRT HABER coverage<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="https://www.instagram.com/reel/DTxI_o8E08K/" target="_blank" rel="noopener noreferrer">GRT TV coverage<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="https://www.linkedin.com/posts/abdurrahman-yusuf_i-am-truly-honored-to-share-that-my-graduation-ugcPost-7410928877583212544-Z8TU/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADUTgk8BfRA5XY7hS76_G4Ea4qPnxFjqySc" target="_blank" rel="noopener noreferrer">First place announcement<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="https://docs.google.com/presentation/d/1VaKGdlLxd_VxyBEt08z5PXJpgmBPyEGX/edit?usp=sharing&amp;ouid=106112344481742446217&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Presentation<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li></ul></div>
+</article>
+<article class="case" id="alpagu" data-section>
+<header class="case-head">
+<div class="case-side"><span class="num">02</span><span class="period">Aug 2025 – Aug 2026</span><dl class="kv"><dt>Role</dt><dd>UAV simulation and ROS engineer, mock competition server developer</dd></dl></div>
+<div class="case-main"><p class="ctx">TEKNOFEST 2026 Combat UAV</p><h3>Alpagu</h3><p class="sub">Fixed-wing combat UAV, autonomous software stack and simulation</p><p class="lede">A pusher, V-tail combat UAV with a domestic autopilot and a Jetson Orin NX vision computer. My part is the autonomous software stack: the SITL simulation, the mock competition server used for offline validation, and the ground station to server communication layer.</p></div>
+</header>
+<ul class="facts"><li><strong>Finalist</strong><span>TEKNOFEST 2026 Combat UAV</span></li><li><strong>Full marks</strong><span>simulation and server testing, KTR evaluation</span></li><li><strong>18–19 FPS</strong><span>YOLO on TensorRT FP16, above the 15 FPS minimum</span></li></ul>
+<div class="case-body">
+<div class="stack"><h4>Stack</h4><ul><li>PX4 SITL</li><li>ROS 2 Humble</li><li>Gazebo Garden</li><li>YOLO + TensorRT</li><li>Flask REST</li><li>Jetson Orin NX</li></ul></div>
+<dl class="items"><div><dt>SITL infrastructure</dt><dd>PX4 SITL, Gazebo Garden and ROS 2 Humble, with the autopilot bridged over MicroXRCE-DDS and the camera over ros_gz_bridge, so flight, tracking and avoidance logic is validated before flight tests.</dd></div><div><dt>Mock competition server</dt><dd>REST-compatible server (Flask, HTTP/JSON) reproducing the official endpoints and rules: 1 Hz telemetry, multi-UAV opponents, no-fly zones and QR target streams, enabling full offline mission tests.</dd></div><div><dt>Perception</dt><dd>YOLO detection node on the nose-camera feed (640×480 at 30 FPS), validated at about 18–19 FPS on an RTX 3050 with TensorRT FP16.</dd></div><div><dt>QR and server integration</dt><dd>QR target pipeline on Jetson Orin NX with NVMM zero-copy buffers and OpenCV, plus the asynchronous HTTP flow that delivers decoded content inside the rule-defined window.</dd></div><div><dt>GCS communication</dt><dd>Asynchronous REST client for the C++/Qt ground station: telemetry and event POSTs, opponent and zone GETs, decoupled from the RF telemetry path.</dd></div><div><dt>Mission tests</dt><dd>Three SITL missions run end to end: autonomous flight, target detection and tracking, and full server round-trip with virtual opponents.</dd></div></dl>
+</div>
+<div class="gallery" data-gallery="al">
+<h4>Figures <span>5</span></h4>
+<div class="grid">
+<figure class="fig"><button type="button" class="zoom" data-full="images/full/alpagu-05.webp" data-cap="Alpagu in flight, in-field validation sortie" aria-label="Alpagu in flight, in-field validation sortie"><img src="images/thumbs/alpagu-05.webp" width="800" height="541" alt="Alpagu in flight, in-field validation sortie" loading="lazy" decoding="async"></button><figcaption>Alpagu in flight, in-field validation sortie</figcaption></figure>
+<figure class="fig"><button type="button" class="zoom" data-full="images/full/alpagu-04.webp" data-cap="Alpagu V2 prototype, V-tail configuration" aria-label="Alpagu V2 prototype, V-tail configuration"><img src="images/thumbs/alpagu-04.webp" width="800" height="455" alt="Alpagu V2 prototype, V-tail configuration" loading="lazy" decoding="async"></button><figcaption>Alpagu V2 prototype, V-tail configuration</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/alpagu-01.webp" data-cap="SITL environment, real-time YOLO detection on the nose camera (PX4, Gazebo Garden, ROS 2)" aria-label="SITL environment, real-time YOLO detection on the nose camera (PX4, Gazebo Garden, ROS 2)"><img src="images/thumbs/alpagu-01.webp" width="800" height="403" alt="SITL environment, real-time YOLO detection on the nose camera (PX4, Gazebo Garden, ROS 2)" loading="lazy" decoding="async"></button><figcaption>SITL environment, real-time YOLO detection on the nose camera (PX4, Gazebo Garden, ROS 2)</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/alpagu-02.webp" data-cap="Mock competition server UI, multi-UAV scenario with live zones and telemetry" aria-label="Mock competition server UI, multi-UAV scenario with live zones and telemetry"><img src="images/thumbs/alpagu-02.webp" width="800" height="441" alt="Mock competition server UI, multi-UAV scenario with live zones and telemetry" loading="lazy" decoding="async"></button><figcaption>Mock competition server UI, multi-UAV scenario with live zones and telemetry</figcaption></figure>
+<figure class="fig"><button type="button" class="zoom" data-full="images/full/alpagu-03.webp" data-cap="Early SITL configuration, camera placement validated on a Cessna model" aria-label="Early SITL configuration, camera placement validated on a Cessna model"><img src="images/thumbs/alpagu-03.webp" width="588" height="564" alt="Early SITL configuration, camera placement validated on a Cessna model" loading="lazy" decoding="async"></button><figcaption>Early SITL configuration, camera placement validated on a Cessna model</figcaption></figure>
+</div>
+</div>
+<div class="links"><h4>Documents & media</h4><ul><li><a href="https://drive.google.com/file/d/13BN04UW5mfEi3pEXpg2irM8D8SQQjinP/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Project document<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li></ul></div>
+</article>
+<article class="case" id="plakubbe" data-section>
+<header class="case-head">
+<div class="case-side"><span class="num">03</span><span class="period">Oct 2024 – Jul 2025</span><dl class="kv"><dt>Role</dt><dd>Team captain and electronics lead</dd></dl></div>
+<div class="case-main"><p class="ctx">TEKNOFEST 2025</p><h3>PLA Kubbe</h3><p class="sub">Autonomous air defense system</p><p class="lede">A system that detects, tracks and engages moving aerial targets up to 10 m away with computer vision, with friend-or-enemy identification by colour. I led the team and the electronics department.</p></div>
+</header>
+<ul class="facts"><li><strong>3</strong><span>independently regulated rails from one source</span></li><li><strong>5.6 Ah · 25.2 V</strong><span>custom 2P6S 18650 pack</span></li><li><strong>Etched</strong><span>boards fabricated in-house</span></li></ul>
+<div class="case-body">
+<div class="stack"><h4>Stack</h4><ul><li>KiCad</li><li>LTspice</li><li>XL4016E1</li><li>18650 Li-ion</li><li>Spot welding</li></ul></div>
+<dl class="items"><div><dt>Power distribution PCB</dt><dd>Designed in KiCad and simulated in LTspice: three independent XL4016E1 converters provide 19.05 V for the Jetson and 12.76 V and 7.31 V for the motors from a single source.</dd></div><div><dt>Battery pack</dt><dd>Custom 2P6S pack from Aspilsan INR18650A28 cells, spot-welded, with thermal insulation and shock protection.</dd></div><div><dt>Reliability and safety</dt><dd>High-current copper traces, thermal management, and an emergency stop between battery and board. Boards were fabricated in-house by photoresist and etching, then brought up and fault-isolated on the bench.</dd></div><div><dt>Leadership</dt><dd>Directed a multidisciplinary team through concept, integration and a competition-ready prototype.</dd></div></dl>
+</div>
+<div class="gallery" data-gallery="pk">
+<h4>Figures <span>12</span></h4>
+<div class="grid">
+<figure class="fig"><button type="button" class="zoom" data-full="images/full/plakubbe-12.webp" data-cap="TEKNOFEST 2025 Istanbul air defense competition" aria-label="TEKNOFEST 2025 Istanbul air defense competition"><img src="images/thumbs/plakubbe-12.webp" width="750" height="1000" alt="TEKNOFEST 2025 Istanbul air defense competition" loading="lazy" decoding="async"></button><figcaption>TEKNOFEST 2025 Istanbul air defense competition</figcaption></figure>
+<figure class="fig"><button type="button" class="zoom" data-full="images/full/plakubbe-06.webp" data-cap="Power distribution board with e-stop" aria-label="Power distribution board with e-stop"><img src="images/thumbs/plakubbe-06.webp" width="800" height="600" alt="Power distribution board with e-stop" loading="lazy" decoding="async"></button><figcaption>Power distribution board with e-stop</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/plakubbe-03.webp" data-cap="PCB design, power distribution circuit" aria-label="PCB design, power distribution circuit"><img src="images/thumbs/plakubbe-03.webp" width="800" height="469" alt="PCB design, power distribution circuit" loading="lazy" decoding="async"></button><figcaption>PCB design, power distribution circuit</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/plakubbe-02.webp" data-cap="Schematic, power distribution circuit" aria-label="Schematic, power distribution circuit"><img src="images/thumbs/plakubbe-02.webp" width="800" height="219" alt="Schematic, power distribution circuit" loading="lazy" decoding="async"></button><figcaption>Schematic, power distribution circuit</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/plakubbe-01.webp" data-cap="System block diagram" aria-label="System block diagram"><img src="images/thumbs/plakubbe-01.webp" width="532" height="685" alt="System block diagram" loading="lazy" decoding="async"></button><figcaption>System block diagram</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/plakubbe-04.webp" data-cap="3D view, power distribution circuit" aria-label="3D view, power distribution circuit"><img src="images/thumbs/plakubbe-04.webp" width="800" height="472" alt="3D view, power distribution circuit" loading="lazy" decoding="async"></button><figcaption>3D view, power distribution circuit</figcaption></figure>
+<figure class="fig extra"><button type="button" class="zoom" data-full="images/full/plakubbe-05.webp" data-cap="First tests of the power distribution circuit" aria-label="First tests of the power distribution circuit"><img src="images/thumbs/plakubbe-05.webp" width="760" height="424" alt="First tests of the power distribution circuit" loading="lazy" decoding="async"></button><figcaption>First tests of the power distribution circuit</figcaption></figure>
+<figure class="fig extra"><button type="button" class="zoom" data-full="images/full/plakubbe-07.webp" data-cap="Bus connections of the board" aria-label="Bus connections of the board"><img src="images/thumbs/plakubbe-07.webp" width="800" height="600" alt="Bus connections of the board" loading="lazy" decoding="async"></button><figcaption>Bus connections of the board</figcaption></figure>
+<figure class="fig extra"><button type="button" class="zoom" data-full="images/full/plakubbe-08.webp" data-cap="6S2P 18650 pack, encased" aria-label="6S2P 18650 pack, encased"><img src="images/thumbs/plakubbe-08.webp" width="750" height="1000" alt="6S2P 18650 pack, encased" loading="lazy" decoding="async"></button><figcaption>6S2P 18650 pack, encased</figcaption></figure>
+<figure class="fig extra"><button type="button" class="zoom" data-full="images/full/plakubbe-09.webp" data-cap="6S2P 18650 pack, cell array" aria-label="6S2P 18650 pack, cell array"><img src="images/thumbs/plakubbe-09.webp" width="750" height="1000" alt="6S2P 18650 pack, cell array" loading="lazy" decoding="async"></button><figcaption>6S2P 18650 pack, cell array</figcaption></figure>
+<figure class="fig extra"><button type="button" class="zoom" data-full="images/full/plakubbe-10.webp" data-cap="6S2P 18650 pack, spot-welded connections" aria-label="6S2P 18650 pack, spot-welded connections"><img src="images/thumbs/plakubbe-10.webp" width="800" height="600" alt="6S2P 18650 pack, spot-welded connections" loading="lazy" decoding="async"></button><figcaption>6S2P 18650 pack, spot-welded connections</figcaption></figure>
+<figure class="fig extra"><button type="button" class="zoom" data-full="images/full/plakubbe-11.webp" data-cap="6S2P 18650 pack, final assembly" aria-label="6S2P 18650 pack, final assembly"><img src="images/thumbs/plakubbe-11.webp" width="800" height="600" alt="6S2P 18650 pack, final assembly" loading="lazy" decoding="async"></button><figcaption>6S2P 18650 pack, final assembly</figcaption></figure>
+</div>
+<button type="button" class="more" data-more data-more-label="Show all (12)" data-less-label="Show fewer" aria-expanded="false">Show all (12)</button>
+</div>
+<div class="links"><h4>Documents & media</h4><ul><li><a href="https://drive.google.com/file/d/1_uiPqh1uKYHJAmPr8rSaygFvU9W_qICk/view?usp=sharing" target="_blank" rel="noopener noreferrer">Project document<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="https://youtu.be/n1Bxen8-u0Q?si=8VJb2hSatvoAYtJ2" target="_blank" rel="noopener noreferrer">Demo video 1<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="https://youtu.be/SwHoYYvdBdk?si=xmw5sW5U15NUHyDI" target="_blank" rel="noopener noreferrer">Demo video 2<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li><li><a href="https://www.aa.com.tr/tr/teknofest/gaziantepte-universiteliler-dost-dusman-ayrimi-yapabilen-savunma-sistemiyle-teknofeste-hazirlaniyor/3643949" target="_blank" rel="noopener noreferrer">Anadolu Agency coverage<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li></ul></div>
+</article>
+<article class="case" id="gauss" data-section>
+<header class="case-head">
+<div class="case-side"><span class="num">04</span><span class="period">Feb – Jun 2025</span><dl class="kv"><dt>Role</dt><dd>Co-developer</dd></dl></div>
+<div class="case-main"><p class="ctx">Course project</p><h3>Gauss Rifle</h3><p class="sub">Multi-stage electromagnetic coilgun</p><p class="lede">A coilgun that accelerates ferromagnetic projectiles through staged solenoids fed from high-voltage capacitor banks, with a custom DC-DC charging circuit and optically synchronised SCR triggering.</p></div>
+</header>
+<ul class="facts"><li><strong>Multi-stage</strong><span>optically timed acceleration</span></li><li><strong>HV · high current</strong><span>safety and thermal testing</span></li></ul>
+<div class="case-body">
+<div class="stack"><h4>Stack</h4><ul><li>HV capacitors</li><li>SCR / MOSFET switching</li><li>Optical sync</li><li>Custom PCB</li></ul></div>
+<dl class="items"><div><dt>Architecture</dt><dd>Capacitor banks, coil stages, MOSFET/thyristor switching and optical position sensors with synchronised stage timing.</dd></div><div><dt>Hardware</dt><dd>Custom power and control PCBs, from schematic to assembled board.</dd></div><div><dt>Safety</dt><dd>Thermal management, timing synchronisation and safety testing under high-current, high-voltage operation.</dd></div></dl>
+</div>
+<div class="gallery" data-gallery="ga">
+<h4>Figures <span>3</span></h4>
+<div class="grid">
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/gauss-01.webp" data-cap="Main (first stage) circuit schematic" aria-label="Main (first stage) circuit schematic"><img src="images/thumbs/gauss-01.webp" width="800" height="561" alt="Main (first stage) circuit schematic" loading="lazy" decoding="async"></button><figcaption>Main (first stage) circuit schematic</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/gauss-02.webp" data-cap="Second stage schematic" aria-label="Second stage schematic"><img src="images/thumbs/gauss-02.webp" width="800" height="561" alt="Second stage schematic" loading="lazy" decoding="async"></button><figcaption>Second stage schematic</figcaption></figure>
+<figure class="fig contain"><button type="button" class="zoom" data-full="images/full/gauss-03.webp" data-cap="3D view of both circuit stages" aria-label="3D view of both circuit stages"><img src="images/thumbs/gauss-03.webp" width="655" height="384" alt="3D view of both circuit stages" loading="lazy" decoding="async"></button><figcaption>3D view of both circuit stages</figcaption></figure>
+</div>
+</div>
+<div class="links"><h4>Documents & media</h4><ul><li><a href="https://drive.google.com/file/d/1uViPzb9JHMfgzH7C4c34rAoe2XXk22kz/view?usp=sharing" target="_blank" rel="noopener noreferrer">Project document<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li></ul></div>
+</article>
+<article class="case" id="attendance" data-section>
+<header class="case-head">
+<div class="case-side"><span class="num">05</span><span class="period">Oct 2024 – Jan 2025</span><dl class="kv"><dt>Role</dt><dd>Co-developer</dd></dl></div>
+<div class="case-main"><p class="ctx">Course project</p><h3>Student Attendance System</h3><p class="sub">Fingerprint attendance with RFID and Bluetooth</p><p class="lede">An Arduino-based system that replaces manual roll call. A teacher authenticates by RFID to open a 20-minute window, students scan fingerprints, and records are logged to SD and reported over Bluetooth.</p></div>
+</header>
+<ul class="facts"><li><strong>20 min</strong><span>teacher-opened scanning window</span></li><li><strong>SD + Bluetooth</strong><span>logging and wireless reports</span></li></ul>
+<div class="case-body">
+<div class="stack"><h4>Stack</h4><ul><li>Arduino</li><li>Fingerprint sensor</li><li>RFID</li><li>SD logging</li><li>Bluetooth</li></ul></div>
+<dl class="items"><div><dt>Integration</dt><dd>Arduino, fingerprint sensor, RFID reader, LCD and Bluetooth module on one embedded platform.</dd></div><div><dt>Validation</dt><dd>Circuit design and validation for reliable operation and accurate data across sensors.</dd></div><div><dt>Firmware</dt><dd>Real-time fingerprint recognition and automated attendance logging to SD with wireless reporting.</dd></div></dl>
+</div>
+<div class="links"><h4>Documents & media</h4><ul><li><a href="https://drive.google.com/file/d/1hEUrgzzb-zzFDkf6NMYIE6i_Zc22VmhU/view?usp=sharing" target="_blank" rel="noopener noreferrer">Project document<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></li></ul></div>
+</article>
+</section>
 
-<main>
-<section class="projects-section" id="projects">
-  <div class="section-label" data-scramble>// SELECTED WORK</div>
-  <h2 class="section-title" data-split>Projects</h2>
-  <p class="section-intro" data-reveal>
-    Six projects across embedded AI, autonomous UAVs, power electronics, electromagnetic launchers, biometric systems, and automotive ECU validation.
-    Each one combines hardware design, software development, and hands-on integration.
-  </p>
+<section class="wrap bg" id="background" data-section>
+  <div class="sec-head"><h2>Background</h2></div>
+  <div class="bg-grid">
+    <div class="bg-block"><h3>Experience</h3><ul class="tl"><li><time>Feb 2026 – Dec 2026</time><div><b>Software Test &amp; Validation Engineer (long-term intern)</b><span>Anadolu Isuzu, Kocaeli</span></div></li><li><time>Oct 2023 – Present</time><div><b>Engineering fundamentals instructor, private and peer tutoring</b><span>Self-employed, Istanbul</span></div></li><li><time>Aug 2025 – Aug 2026</time><div><b>UAV Simulation &amp; ROS Engineer, TEKNOFEST 2026 Combat UAV</b><span>Alpagu Team, Gaziantep University</span></div></li><li><time>Oct 2024 – Jul 2025</time><div><b>Team Captain &amp; Power Electronics Engineer, TEKNOFEST 2025</b><span>Elektrik AR-GE Team, Gaziantep University</span></div></li></ul></div>
+    <div class="bg-block"><h3>Education</h3><ul class="tl"><li><time>2026 – 2028</time><div><b>M.Sc. Electronics Engineering (thesis)</b><span>Istanbul Technical University</span></div></li><li><time>2022 – 2026</time><div><b>B.Sc. Electrical &amp; Electronics Engineering</b><span>Gaziantep University</span><em>GPA 3.35 / 4.00 · 4th in department</em></div></li><li><time>2022 – 2026</time><div><b>Double major, Industrial Engineering</b><span>Gaziantep University</span><em>GPA 3.36 / 4.00 · 2nd in department</em></div></li><li><time>2022 – 2026</time><div><b>Minor, Mechanical Engineering</b><span>Gaziantep University</span></div></li></ul></div>
+    <div class="bg-block wide"><h3>Capabilities</h3><dl class="skills"><div><dt>Validation &amp; testing</dt><dd>MATLAB/Simulink, Stateflow, ActiGraph/STRATON, TTC580, MIL/SiL/HiL, requirements-based test generation, regression, SUMS reporting</dd></div><div><dt>Standards &amp; process</dt><dd>ASPICE, ISO 26262, UN R156, V-model, requirements traceability (RTM), Azure DevOps, ISTQB CTFL syllabus completed</dd></div><div><dt>Vehicle networks</dt><dd>CAN, LIN, Automotive Ethernet, J1939, XCP, CCP, UDS; Vector CANoe, CANalyzer, CAPL, PCAN</dd></div><div><dt>Languages &amp; automation</dt><dd>Python, C/C++, MATLAB, Structured Text, Assembly; agentic AI workflows, GitHub Copilot</dd></div><div><dt>Embedded &amp; AI</dt><dd>ESP32-S3, Edge Impulse, TensorFlow Lite, real-time signal processing, YOLO and TensorRT</dd></div><div><dt>Robotics</dt><dd>ROS 2, Gazebo, PX4 SITL, Jetson Orin NX, REST integration</dd></div><div><dt>Hardware</dt><dd>KiCad, LTspice, in-house PCB fabrication, power electronics, battery packs, SOLIDWORKS, TPU printing</dd></div><div><dt>Industrial</dt><dd>Siemens TIA Portal, Ladder Diagram, digital I/O</dd></div></dl></div>
+    <div class="bg-block"><h3>Certifications</h3><ul class="tl"><li><time>2026</time><div>Simscape Battery Onramp, MathWorks</div></li><li><time>2024</time><div>MATLAB Onramp and Simulink Onramp, MathWorks</div></li><li><time>Exam pending</time><div>ISTQB Certified Tester Foundation Level, syllabus completed</div></li></ul></div>
+    <div class="bg-block"><h3>Languages</h3><p class="plain">English: fluent · Arabic: fluent · Russian: beginner</p></div>
+  </div>
+</section>
 
-  <article class="project" id="anadolu-isuzu" data-sec="00 · ISUZU" data-reveal>
-    <i class="corner-b" aria-hidden="true"></i>
-    <header class="project-header">
-      <div class="project-number" data-glitch>00</div>
-      <div class="project-meta" data-reveal-children>
-        <div class="project-type">Software Test &amp; Validation Engineering Intern — February 2026 – Present</div>
-        <h3 class="project-name">ECU Validation Automation — Anadolu Isuzu</h3>
-        <div class="project-subtitle">Requirements-Based Test &amp; Validation Automation Workflow for ECU Software Verification</div>
-        <div class="project-role">Role · Software Test &amp; Validation Engineering Intern · Kocaeli, Türkiye</div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">MATLAB/Simulink</span><span class="tag">ActiGraph/STRATON</span><span class="tag">CAN/LIN</span><span class="tag">UDS/XCP</span><span class="tag">SUMS/UNECE R157</span><span class="tag">Test Automation</span><span class="tag">ECU Validation</span></div>
-      </div>
-    </header>
-
-    <div class="project-body">
-      <p class="project-summary" data-reveal>Designed and deployed a full requirements-based ECU validation automation pipeline at Anadolu Isuzu, transforming functional requirements documents into high-coverage software test scenarios, automated Python baselines, and standardized SUMS-compliant validation reports — reducing per-function validation effort from 1–1.5 workdays to under one hour.</p>
-
-      <div class="contributions" data-reveal>
-        <h4 class="block-label">Key Contributions</h4>
-        <ul class="contribution-list" data-reveal-children>
-          <li><span class="bullet-lead">Validation Automation Workflow.</span> Designed and deployed a requirements-based validation automation workflow adopted by the Software Test &amp; Validation team, transforming functional requirements documents into high-coverage software test scenarios and expected-output baselines for ECU verification across MATLAB/Simulink and ActiGraph/STRATON environments.</li>
-          <li><span class="bullet-lead">End-to-End Validation Pipeline.</span> Engineered a pipeline that extracts ECU functional logic from requirements, converts algorithms into Python-based baseline models, automatically generates edge-case test scenarios, and compares simulated baselines against actual software outputs for pass/fail verification and failure traceability.</li>
-          <li><span class="bullet-lead">Efficiency Gains.</span> Reduced software validation effort from approximately 1–1.5 workdays to under 1 hour per function block, while significantly increasing test coverage through systematic generation of corner-case and boundary scenarios.</li>
-          <li><span class="bullet-lead">SUMS Reporting Tool.</span> Developed an automated SUMS pre-release test reporting tool aligned with internal validation procedures and UN R157-related documentation requirements, generating standardized .docx validation reports directly from test outputs.</li>
-          <li><span class="bullet-lead">SiL &amp; On-Vehicle Validation.</span> Performed SiL and on-vehicle ECU validation across multiple Isuzu platforms (including Citiport), covering Cruise Control, BTMS, TPMS, Door Systems, and body control modules using MATLAB/Simulink with TTC580 hardware and ActiGraph/STRATON with cluster hardware.</li>
-          <li><span class="bullet-lead">Automotive Protocols.</span> Applied CAN, LIN, Automotive Ethernet, J1939, XCP, CCP, and UDS; analyzed CAN error frame structures for ECU fault diagnostics.</li>
-          <li><span class="bullet-lead">EV Range Research.</span> Researched and benchmarked range estimation algorithms for EV and diesel platforms, evaluating accuracy/performance trade-offs to support vehicle-specific algorithm selection.</li>
-        </ul>
-      </div>
-
-      <div class="pictures-block" data-reveal>
-        <h4 class="block-label">Validation Pipeline Overview</h4>
-        <div class="carousel" data-carousel="anadolu-isuzu">
-          <button class="carousel-nav prev" aria-label="Previous picture">&#8592;</button>
-          <div class="carousel-track" id="track-anadolu-isuzu">
-            <div class="slide" data-full="images/full/isuzu-01.webp" data-cap="End-to-end ECU validation automation pipeline: from requirements documents through Python baseline modelling, auto-generated test cases, and MATLAB/Simulink simulation to SUMS-compliant pass/fail reports.">
-              <div class="slide-frame">
-                <img src="images/thumbs/isuzu-01.webp" alt="ECU Validation Automation Pipeline Diagram" loading="lazy" decoding="async" width="800" height="507"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">01</span>End-to-end ECU validation automation pipeline: from requirements documents through Python baseline modelling, auto-generated test cases, and MATLAB/Simulink simulation to SUMS-compliant pass/fail reports.</div>
-            </div>
-          </div>
-          <button class="carousel-nav next" aria-label="Next picture">&#8594;</button>
-        </div>
-        <div class="carousel-progress"><span></span></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="project" id="soundwear" data-sec="01 · SOUNDWEAR-AI" data-reveal>
-    <i class="corner-b" aria-hidden="true"></i>
-    <header class="project-header">
-      <div class="project-number" data-glitch>01</div>
-      <div class="project-meta" data-reveal-children>
-        <div class="project-type">Individual Graduation Project — Completed (Jan 2026)</div>
-        <h3 class="project-name">SoundWear-AI</h3>
-        <div class="project-subtitle">Wearable Directional Sound Awareness Device for the Hearing Impaired</div>
-        <div class="project-role">Role · Project Owner, Developer &amp; Researcher</div>
-        <div class="tags"><span class="tag">Embedded AI</span><span class="tag">ESP32-S3</span><span class="tag">Edge Impulse</span><span class="tag">TensorFlow Lite</span><span class="tag">PCB Design</span><span class="tag">SOLIDWORKS</span></div>
-      </div>
-    </header>
-
-    <div class="project-body">
-      <div class="recognition" data-reveal="wipe">
-        <span class="rec-label">Recognition</span>
-        <p>1st Place among 233 graduation projects across 11 engineering departments at Gaziantep University. Recognized by the university president and the governor. Featured on TRT HABER and GRT TV. Supported for patent application as a novel assistive technology.</p>
-      </div>
-
-      <p class="project-summary" data-reveal>SoundWear-AI is a novel AI-powered wearable assistive device that converts environmental sound direction into intuitive haptic feedback for hearing-impaired users. Built around a 4-microphone and 4-vibration-motor architecture, the system identifies the direction of incoming sounds in real time and notifies the user through directional vibration — entirely on-device, with no cloud dependency. It combines embedded AI, custom hardware, mechanical design, and signal processing into a single wearable platform.</p>
-
-      <div class="contributions" data-reveal>
-        <h4 class="block-label">Key Contributions</h4>
-        <ul class="contribution-list" data-reveal-children>
-          <li><span class="bullet-lead">AI &amp; Signal Processing.</span> Trained a lightweight sound classification model using Edge Impulse and TensorFlow Lite, achieving 95.9% training accuracy and up to 90% live classification accuracy on the deployed device.</li>
-          <li><span class="bullet-lead">Embedded Implementation.</span> Deployed the trained model on an ESP32-S3 microcontroller for real-time on-device inference, integrating sound classification directly with the vibration feedback system.</li>
-          <li><span class="bullet-lead">Custom Localization Algorithm.</span> Designed a peak-RMS tracking method using a 250 ms sliding window across the microphone array, improving directional recognition accuracy from 60% to over 90% by capturing the loudest point of each sound event instead of instantaneous readings.</li>
-          <li><span class="bullet-lead">Hardware Engineering.</span> Designed and produced a custom PCB integrating the ESP32-S3, two DRV8825 motor drivers, four MEMS microphones, and four vibration motors; performed full hardware integration, assembly, and bring-up.</li>
-          <li><span class="bullet-lead">Mechanical Design &amp; Prototyping.</span> Modeled the full wearable assembly in SOLIDWORKS with a multi-mic / multi-motor layout, and produced functional prototypes using TPU filament — chosen for its flexibility and wearability compared to rigid 3D-printing materials.</li>
-          <li><span class="bullet-lead">System Performance.</span> Achieved end-to-end latency as low as 300 ms, up to 14 hours of battery life on a single USB-C charge, and 8+ hours of continuous stability testing with zero runtime crashes.</li>
-        </ul>
-      </div>
-
-      <div class="pictures-block" data-reveal>
-        <h4 class="block-label">Pictures</h4>
-        <div class="carousel" data-carousel="soundwear">
-          <button class="carousel-nav prev" aria-label="Previous picture">&#8592;</button>
-          <div class="carousel-track" id="track-soundwear">
-            <div class="slide" data-full="images/full/soundwear-01.webp" data-cap="Final Product (AI-Generated) — Wearable Device in Use">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-01.webp" alt="Final Product (AI-Generated) — Wearable Device in Use" loading="lazy" decoding="async" width="800" height="500"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.1</span>Final Product (AI-Generated) — Wearable Device in Use</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-02.webp" data-cap="System Block Diagram / Hardware Flowchart">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-02.webp" alt="System Block Diagram / Hardware Flowchart" loading="lazy" decoding="async" width="537" height="550"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.2</span>System Block Diagram / Hardware Flowchart</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-03.webp" data-cap="SOLIDWORKS Mechanical Design — Top Isometric View">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-03.webp" alt="SOLIDWORKS Mechanical Design — Top Isometric View" loading="lazy" decoding="async" width="800" height="492"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.3</span>SOLIDWORKS Mechanical Design — Top Isometric View</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-04.webp" data-cap="SOLIDWORKS Mechanical Design — Multi-Mic &amp; Multi-Motor Layout">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-04.webp" alt="SOLIDWORKS Mechanical Design — Multi-Mic & Multi-Motor Layout" loading="lazy" decoding="async" width="800" height="578"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.4</span>SOLIDWORKS Mechanical Design — Multi-Mic &amp; Multi-Motor Layout</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-05.webp" data-cap="TPU 3D-Printed Prototype — Internal Frame and Outer Shell">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-05.webp" alt="TPU 3D-Printed Prototype — Internal Frame and Outer Shell" loading="lazy" decoding="async" width="800" height="600"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.5</span>TPU 3D-Printed Prototype — Internal Frame and Outer Shell</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-06.webp" data-cap="TPU 3D-Printed Prototype — Assembled Wearable Case">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-06.webp" alt="TPU 3D-Printed Prototype — Assembled Wearable Case" loading="lazy" decoding="async" width="800" height="600"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.6</span>TPU 3D-Printed Prototype — Assembled Wearable Case</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-07.webp" data-cap="Circuit Schematic — ESP32-S3 with Dual DRV8825 Motor Drivers (KiCad)">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-07.webp" alt="Circuit Schematic — ESP32-S3 with Dual DRV8825 Motor Drivers (KiCad)" loading="lazy" decoding="async" width="800" height="349"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.7</span>Circuit Schematic — ESP32-S3 with Dual DRV8825 Motor Drivers (KiCad)</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-08.webp" data-cap="PCB Layout — Custom Two-Layer Board Design (KiCad)">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-08.webp" alt="PCB Layout — Custom Two-Layer Board Design (KiCad)" loading="lazy" decoding="async" width="800" height="402"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.8</span>PCB Layout — Custom Two-Layer Board Design (KiCad)</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-09.webp" data-cap="Manufactured PCB with Populated Components">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-09.webp" alt="Manufactured PCB with Populated Components" loading="lazy" decoding="async" width="800" height="600"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.9</span>Manufactured PCB with Populated Components</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-10.webp" data-cap="Neural Network Training and Validation Results (Edge Impulse) — 95.9% Accuracy">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-10.webp" alt="Neural Network Training and Validation Results (Edge Impulse) — 95.9% Accuracy" loading="lazy" decoding="async" width="800" height="385"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.10</span>Neural Network Training and Validation Results (Edge Impulse) — 95.9% Accuracy</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-11.webp" data-cap="Validation Confusion Matrix — Per-Class Classification Accuracy">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-11.webp" alt="Validation Confusion Matrix — Per-Class Classification Accuracy" loading="lazy" decoding="async" width="702" height="225"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.11</span>Validation Confusion Matrix — Per-Class Classification Accuracy</div>
-            </div>
-            <div class="slide" data-full="images/full/soundwear-12.webp" data-cap="Final Product (AI-Generated)">
-              <div class="slide-frame">
-                <img src="images/thumbs/soundwear-12.webp" alt="Final Product (AI-Generated)" loading="lazy" decoding="async" width="708" height="440"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">1.12</span>Final Product (AI-Generated)</div>
-            </div>
-          </div>
-          <button class="carousel-nav next" aria-label="Next picture">&#8594;</button>
-        </div>
-        <div class="carousel-progress"><span></span></div>
-      </div>
-
-      <div class="docs-block" data-reveal>
-        <h4 class="block-label">Documents &amp; Videos</h4>
-        <div class="doc-links" data-reveal-children>
-          <a class="doc-link" href="https://www.linkedin.com/posts/mustafa-bayram-88300a64_ugcPost-7427356191409905664--1da?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADUTgk8BfRA5XY7hS76_G4Ea4qPnxFjqySc" target="_blank" rel="noopener">TRT HABER Coverage (LinkedIn) <span class="arrow">↗</span></a>
-          <a class="doc-link" href="https://www.instagram.com/reel/DTxI_o8E08K/" target="_blank" rel="noopener">GRT TV Coverage (Instagram Reel) <span class="arrow">↗</span></a>
-          <a class="doc-link" href="https://www.linkedin.com/posts/abdurrahman-yusuf_i-am-truly-honored-to-share-that-my-graduation-ugcPost-7410928877583212544-Z8TU/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADUTgk8BfRA5XY7hS76_G4Ea4qPnxFjqySc" target="_blank" rel="noopener">1st Place Prize Winning (LinkedIn) <span class="arrow">↗</span></a>
-          <a class="doc-link" href="https://docs.google.com/presentation/d/1VaKGdlLxd_VxyBEt08z5PXJpgmBPyEGX/edit?usp=sharing&amp;ouid=106112344481742446217&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Presentation (Google Slides) <span class="arrow">↗</span></a>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="project" id="alpagu" data-sec="02 · ALPAGU" data-reveal>
-    <i class="corner-b" aria-hidden="true"></i>
-    <header class="project-header">
-      <div class="project-number" data-glitch>02</div>
-      <div class="project-meta" data-reveal-children>
-        <div class="project-type">TEKNOFEST 2026 Combat UAV Competition — Ongoing R&amp;D Project</div>
-        <h3 class="project-name">Alpagu</h3>
-        <div class="project-subtitle">Combat UAV (Fighter UAV) for TEKNOFEST 2026</div>
-        <div class="project-role">Role · UAV Simulation &amp; ROS Engineer / Mock Competition Server Developer</div>
-        <div class="tags"><span class="tag">PX4 SITL</span><span class="tag">ROS 2 Humble</span><span class="tag">Gazebo Garden</span><span class="tag">YOLO + TensorRT</span><span class="tag">REST API</span><span class="tag">Jetson Orin NX</span></div>
-      </div>
-    </header>
-
-    <div class="project-body">
-      <p class="project-summary" data-reveal>Alpagu is a fixed-wing combat UAV being developed for the TEKNOFEST 2026 Savaşan İHA (Combat UAV) competition. The aircraft features a pusher-motor and V-tail configuration, integrated with the domestically-produced ALACAKART autopilot, an NVIDIA Jetson Orin NX vision computer, and high-gain 5 GHz airMAX antennas for long-range telemetry and FPV. The system is designed for autonomous target lock-on, kamikaze dive missions on QR-coded targets, and real-time avoidance of opponent UAVs and No-Fly (HSS) zones streamed from the competition server. My role on the team focuses on the autonomous software stack: the SITL simulation infrastructure, the mock competition server used for offline algorithm validation, and the GCS ↔ competition-server communication layer.</p>
-
-      <div class="contributions" data-reveal>
-        <h4 class="block-label">Key Contributions</h4>
-        <ul class="contribution-list" data-reveal-children>
-          <li><span class="bullet-lead">SITL Simulation Infrastructure.</span> Built a complete Software-in-the-Loop test environment using PX4 SITL autopilot, Gazebo Garden 3D environment, and ROS 2 Humble middleware. Established the autopilot–ROS 2 bridge via MicroXRCE-DDS and the camera-feed bridge via ros_gz_bridge, enabling validation of autonomous flight, target tracking, and avoidance logic before real-flight testing.</li>
-          <li><span class="bullet-lead">Mock Competition Server.</span> Developed a REST API–compatible mock competition server (HTTP/JSON over Flask) that replicates the official server's endpoints, data structures, and rules — including telemetry exchange at 1 Hz, multi-UAV opponent scenarios, simulated HSS no-fly zones, and QR-target coordinate streams — allowing the team to run full end-to-end mission tests offline.</li>
-          <li><span class="bullet-lead">YOLO Target Detection in Simulation.</span> Integrated a YOLO-based object detection node into the simulation pipeline, processing the nose-mounted camera feed (640×480 @ 30 FPS) and publishing real-time target detections to the autonomous control layer. Verified ~18–19 FPS inference on RTX 3050 with TensorRT FP16, exceeding the 15 FPS minimum requirement.</li>
-          <li><span class="bullet-lead">QR Detection &amp; Kamikaze Server Integration.</span> Implemented the QR-target detection pipeline on Jetson Orin NX using NVMM zero-copy buffers and OpenCV QRCodeDetector (Frame → NVMM → map/sync → QR Decode). Built the asynchronous HTTP POST flow that transmits decoded QR content and detection timestamps from the GCS to the competition server within the rule-defined time window — independent of the telemetry stream.</li>
-          <li><span class="bullet-lead">GCS ↔ Competition Server Communication.</span> Designed the asynchronous REST API client layer between the C++/Qt-based Ground Control Station and the competition server. Implemented POST flows for telemetry and event data, and GET flows for opponent-UAV positions, HSS coordinates, and QR-target locations — running at 1 Hz over Ethernet HTTP/JSON, decoupled from the RF telemetry path to keep latency low.</li>
-          <li><span class="bullet-lead">Mission Test Validation.</span> Successfully executed three mission tests in SITL: (1) Autonomous Flight — takeoff, climb, ~20 m/s cruise at 100 m, target-area transit, and landing; (2) Target Detection &amp; Tracking — reliable YOLO detection of a moving target UAV on TensorRT-accelerated inference; (3) Communication Integration — full REST API round-trip with virtual opponent UAVs and HSS zones, telemetry visualized in real time on the GCS.</li>
-        </ul>
-      </div>
-
-      <div class="pictures-block" data-reveal>
-        <h4 class="block-label">Pictures</h4>
-        <div class="carousel" data-carousel="alpagu">
-          <button class="carousel-nav prev" aria-label="Previous picture">&#8592;</button>
-          <div class="carousel-track" id="track-alpagu">
-            <div class="slide" data-full="images/full/alpagu-01.webp" data-cap="SITL Simulation Environment — Real-Time YOLO Target Detection on the Nose-Mounted Camera Feed (PX4 + Gazebo Garden + ROS 2)">
-              <div class="slide-frame">
-                <img src="images/thumbs/alpagu-01.webp" alt="SITL Simulation Environment — Real-Time YOLO Target Detection on the Nose-Mounted Camera Feed (PX4 + Gazebo Garden + ROS 2)" loading="lazy" decoding="async" width="800" height="403"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">2.1</span>SITL Simulation Environment — Real-Time YOLO Target Detection on the Nose-Mounted Camera Feed (PX4 + Gazebo Garden + ROS 2)</div>
-            </div>
-            <div class="slide" data-full="images/full/alpagu-02.webp" data-cap="Mock Competition Server UI — Multi-UAV Scenario with Live HSS Zones and Telemetry Stream (REST API, 1 Hz)">
-              <div class="slide-frame">
-                <img src="images/thumbs/alpagu-02.webp" alt="Mock Competition Server UI — Multi-UAV Scenario with Live HSS Zones and Telemetry Stream (REST API, 1 Hz)" loading="lazy" decoding="async" width="800" height="441"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">2.2</span>Mock Competition Server UI — Multi-UAV Scenario with Live HSS Zones and Telemetry Stream (REST API, 1 Hz)</div>
-            </div>
-            <div class="slide" data-full="images/full/alpagu-03.webp" data-cap="Early SITL Configuration — Nose-Mounted Camera Placement Validated on a Cessna Model Before Migration to the Final Alpagu Airframe">
-              <div class="slide-frame">
-                <img src="images/thumbs/alpagu-03.webp" alt="Early SITL Configuration — Nose-Mounted Camera Placement Validated on a Cessna Model Before Migration to the Final Alpagu Airframe" loading="lazy" decoding="async" width="588" height="564"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">2.3</span>Early SITL Configuration — Nose-Mounted Camera Placement Validated on a Cessna Model Before Migration to the Final Alpagu Airframe</div>
-            </div>
-            <div class="slide" data-full="images/full/alpagu-04.webp" data-cap="Alpagu Airframe — Current V2 Prototype (Workshop Assembly, V-Tail Configuration)">
-              <div class="slide-frame">
-                <img src="images/thumbs/alpagu-04.webp" alt="Alpagu Airframe — Current V2 Prototype (Workshop Assembly, V-Tail Configuration)" loading="lazy" decoding="async" width="800" height="455"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">2.4</span>Alpagu Airframe — Current V2 Prototype (Workshop Assembly, V-Tail Configuration)</div>
-            </div>
-            <div class="slide" data-full="images/full/alpagu-05.webp" data-cap="Alpagu in Flight — In-Field Validation Sortie">
-              <div class="slide-frame">
-                <img src="images/thumbs/alpagu-05.webp" alt="Alpagu in Flight — In-Field Validation Sortie" loading="lazy" decoding="async" width="800" height="541"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">2.5</span>Alpagu in Flight — In-Field Validation Sortie</div>
-            </div>
-          </div>
-          <button class="carousel-nav next" aria-label="Next picture">&#8594;</button>
-        </div>
-        <div class="carousel-progress"><span></span></div>
-      </div>
-
-      <div class="docs-block" data-reveal>
-        <h4 class="block-label">Documents &amp; Videos</h4>
-        <div class="doc-links" data-reveal-children>
-          <a class="doc-link" href="https://drive.google.com/file/d/13BN04UW5mfEi3pEXpg2irM8D8SQQjinP/view?usp=drive_link" target="_blank" rel="noopener">Project Document (Google Drive) <span class="arrow">↗</span></a>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="project" id="pla-kubbe" data-sec="03 · PLA KUBBE" data-reveal>
-    <i class="corner-b" aria-hidden="true"></i>
-    <header class="project-header">
-      <div class="project-number" data-glitch>03</div>
-      <div class="project-meta" data-reveal-children>
-        <div class="project-type">TEKNOFEST 2025 Project</div>
-        <h3 class="project-name">PLA Kubbe</h3>
-        <div class="project-subtitle">Autonomous Air Defense System</div>
-        <div class="project-role">Role · Team Lead &amp; Electronics Department Supervisor</div>
-        <div class="tags"><span class="tag">KiCad</span><span class="tag">Power Electronics</span><span class="tag">XL4016E1</span><span class="tag">18650 Battery Pack</span><span class="tag">Spot Welding</span><span class="tag">Friend-or-Enemy ID</span></div>
-      </div>
-    </header>
-
-    <div class="project-body">
-      <p class="project-summary" data-reveal>PLA Kubbe is an autonomous air defense system designed to detect, track, and engage moving aerial targets up to 10 meters away using computer vision. The system features three critical mission capabilities: engaging moving targets on multiple axes, performing friend-or-enemy identification based on color, and executing specific engagement orders within strict safety and dimensional constraints.</p>
-
-      <div class="contributions" data-reveal>
-        <h4 class="block-label">Key Contributions</h4>
-        <ul class="contribution-list" data-reveal-children>
-          <li><span class="bullet-lead">Custom PCB Design.</span> Designed a specialized Power Distribution Board using KiCad with three independent XL4016E1 circuits to provide stable, regulated voltages (19.05 V for Jetson, 12.76 V and 7.31 V for motors) from a single source.</li>
-          <li><span class="bullet-lead">Battery Packaging.</span> Engineered a custom 2P6S Li-Ion battery pack using Aspilsan INR18650A28 cells assembled via spot welding, delivering a total capacity of 5.6 Ah with a maximum output of 25.2 V.</li>
-          <li><span class="bullet-lead">System Reliability.</span> Implemented high-current copper traces and thermal management on the PCB, while integrating an emergency stop button between the battery and the board to ensure operational safety.</li>
-        </ul>
-      </div>
-
-      <div class="pictures-block" data-reveal>
-        <h4 class="block-label">Pictures</h4>
-        <div class="carousel" data-carousel="pla-kubbe">
-          <button class="carousel-nav prev" aria-label="Previous picture">&#8592;</button>
-          <div class="carousel-track" id="track-pla-kubbe">
-            <div class="slide" data-full="images/full/plakubbe-01.webp" data-cap="System Block Diagram">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-01.webp" alt="System Block Diagram" loading="lazy" decoding="async" width="532" height="685"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.1</span>System Block Diagram</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-02.webp" data-cap="Schematic of Power Distribution Circuit">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-02.webp" alt="Schematic of Power Distribution Circuit" loading="lazy" decoding="async" width="800" height="219"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.2</span>Schematic of Power Distribution Circuit</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-03.webp" data-cap="PCB Design of Power Distribution Circuit">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-03.webp" alt="PCB Design of Power Distribution Circuit" loading="lazy" decoding="async" width="800" height="469"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.3</span>PCB Design of Power Distribution Circuit</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-04.webp" data-cap="3D View of the Power Distribution Circuit">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-04.webp" alt="3D View of the Power Distribution Circuit" loading="lazy" decoding="async" width="800" height="472"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.4</span>3D View of the Power Distribution Circuit</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-05.webp" data-cap="First Tests of the Power Distribution Circuit">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-05.webp" alt="First Tests of the Power Distribution Circuit" loading="lazy" decoding="async" width="760" height="424"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.5</span>First Tests of the Power Distribution Circuit</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-06.webp" data-cap="Power Distribution Board with the E-Stop">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-06.webp" alt="Power Distribution Board with the E-Stop" loading="lazy" decoding="async" width="800" height="600"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.6</span>Power Distribution Board with the E-Stop</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-07.webp" data-cap="Buss Connections of the Power Distribution Board">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-07.webp" alt="Buss Connections of the Power Distribution Board" loading="lazy" decoding="async" width="800" height="600"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.7</span>Buss Connections of the Power Distribution Board</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-08.webp" data-cap="Packaged 6S2P 18650 Battery — Encased View">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-08.webp" alt="Packaged 6S2P 18650 Battery — Encased View" loading="lazy" decoding="async" width="750" height="1000"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.8</span>Packaged 6S2P 18650 Battery — Encased View</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-09.webp" data-cap="Packaged 6S2P 18650 Battery — Cell Array View">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-09.webp" alt="Packaged 6S2P 18650 Battery — Cell Array View" loading="lazy" decoding="async" width="750" height="1000"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.9</span>Packaged 6S2P 18650 Battery — Cell Array View</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-10.webp" data-cap="Packaged 6S2P 18650 Battery — Spot-Welded Connections">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-10.webp" alt="Packaged 6S2P 18650 Battery — Spot-Welded Connections" loading="lazy" decoding="async" width="800" height="600"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.10</span>Packaged 6S2P 18650 Battery — Spot-Welded Connections</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-11.webp" data-cap="Packaged 6S2P 18650 Battery — Final Assembly">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-11.webp" alt="Packaged 6S2P 18650 Battery — Final Assembly" loading="lazy" decoding="async" width="800" height="600"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.11</span>Packaged 6S2P 18650 Battery — Final Assembly</div>
-            </div>
-            <div class="slide" data-full="images/full/plakubbe-12.webp" data-cap="TEKNOFEST 2025 İstanbul Air Defense System Competition">
-              <div class="slide-frame">
-                <img src="images/thumbs/plakubbe-12.webp" alt="TEKNOFEST 2025 İstanbul Air Defense System Competition" loading="lazy" decoding="async" width="750" height="1000"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">3.12</span>TEKNOFEST 2025 İstanbul Air Defense System Competition</div>
-            </div>
-          </div>
-          <button class="carousel-nav next" aria-label="Next picture">&#8594;</button>
-        </div>
-        <div class="carousel-progress"><span></span></div>
-      </div>
-
-      <div class="docs-block" data-reveal>
-        <h4 class="block-label">Documents &amp; Videos</h4>
-        <div class="doc-links" data-reveal-children>
-          <a class="doc-link" href="https://drive.google.com/file/d/1_uiPqh1uKYHJAmPr8rSaygFvU9W_qICk/view?usp=sharing" target="_blank" rel="noopener">Project Document (Google Drive) <span class="arrow">↗</span></a>
-          <a class="doc-link" href="https://youtu.be/n1Bxen8-u0Q?si=8VJb2hSatvoAYtJ2" target="_blank" rel="noopener">Demo Video 1 (YouTube) <span class="arrow">↗</span></a>
-          <a class="doc-link" href="https://youtu.be/SwHoYYvdBdk?si=xmw5sW5U15NUHyDI" target="_blank" rel="noopener">Demo Video 2 (YouTube) <span class="arrow">↗</span></a>
-          <a class="doc-link" href="https://www.aa.com.tr/tr/teknofest/gaziantepte-universiteliler-dost-dusman-ayrimi-yapabilen-savunma-sistemiyle-teknofeste-hazirlaniyor/3643949" target="_blank" rel="noopener">Press Coverage — Anadolu Agency <span class="arrow">↗</span></a>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="project" id="gauss-rifle" data-sec="04 · GAUSS" data-reveal>
-    <i class="corner-b" aria-hidden="true"></i>
-    <header class="project-header">
-      <div class="project-number" data-glitch>04</div>
-      <div class="project-meta" data-reveal-children>
-        <div class="project-type">Course Project</div>
-        <h3 class="project-name">Gauss Rifle</h3>
-        <div class="project-subtitle">Multi-Stage Electromagnetic Coilgun</div>
-        <div class="project-role">Role · Co-Developer</div>
-        <div class="tags"><span class="tag">High-Voltage Capacitors</span><span class="tag">SCR/MOSFET Switching</span><span class="tag">Optical Sync</span><span class="tag">Custom PCB</span></div>
-      </div>
-    </header>
-
-    <div class="project-body">
-      <p class="project-summary" data-reveal>A multi-stage electromagnetic launcher that accelerates ferromagnetic projectiles using high-voltage capacitor banks and solenoids. The system features a custom DC-DC charging circuit and an optically synchronized SCR triggering mechanism to maximize kinetic-energy transfer and efficiency.</p>
-
-      <div class="contributions" data-reveal>
-        <h4 class="block-label">Key Contributions</h4>
-        <ul class="contribution-list" data-reveal-children>
-          <li><span class="bullet-lead">System Architecture.</span> Designed a multi-stage coilgun system by integrating high-voltage capacitors, solenoids, MOSFET/thyristor switching circuits, and optical sensors for precise stage timing.</li>
-          <li><span class="bullet-lead">Hardware Design.</span> Designed custom power and control PCBs and executed the complete circuit integration from schematic to assembled board.</li>
-          <li><span class="bullet-lead">Safety &amp; Reliability.</span> Implemented thermal management, timing synchronization, and full safety testing under high-current and high-voltage operating conditions.</li>
-        </ul>
-      </div>
-
-      <div class="pictures-block" data-reveal>
-        <h4 class="block-label">Pictures</h4>
-        <div class="carousel" data-carousel="gauss-rifle">
-          <button class="carousel-nav prev" aria-label="Previous picture">&#8592;</button>
-          <div class="carousel-track" id="track-gauss-rifle">
-            <div class="slide" data-full="images/full/gauss-01.webp" data-cap="Main (First Stage) Circuit Schematic">
-              <div class="slide-frame">
-                <img src="images/thumbs/gauss-01.webp" alt="Main (First Stage) Circuit Schematic" loading="lazy" decoding="async" width="800" height="561"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">4.1</span>Main (First Stage) Circuit Schematic</div>
-            </div>
-            <div class="slide" data-full="images/full/gauss-02.webp" data-cap="Second Stage Schematic">
-              <div class="slide-frame">
-                <img src="images/thumbs/gauss-02.webp" alt="Second Stage Schematic" loading="lazy" decoding="async" width="800" height="561"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">4.2</span>Second Stage Schematic</div>
-            </div>
-            <div class="slide" data-full="images/full/gauss-03.webp" data-cap="3D View of Both Circuit Stages">
-              <div class="slide-frame">
-                <img src="images/thumbs/gauss-03.webp" alt="3D View of Both Circuit Stages" loading="lazy" decoding="async" width="655" height="384"/>
-                <span class="frame-zoom">[ VIEW ]</span>
-              </div>
-              <div class="slide-caption"><span class="pic-num">4.3</span>3D View of Both Circuit Stages</div>
-            </div>
-          </div>
-          <button class="carousel-nav next" aria-label="Next picture">&#8594;</button>
-        </div>
-        <div class="carousel-progress"><span></span></div>
-      </div>
-
-      <div class="docs-block" data-reveal>
-        <h4 class="block-label">Documents &amp; Videos</h4>
-        <div class="doc-links" data-reveal-children>
-          <a class="doc-link" href="https://drive.google.com/file/d/1uViPzb9JHMfgzH7C4c34rAoe2XXk22kz/view?usp=sharing" target="_blank" rel="noopener">Project Document (Google Drive) <span class="arrow">↗</span></a>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="project" id="fingerprint" data-sec="05 · ATTENDANCE" data-reveal>
-    <i class="corner-b" aria-hidden="true"></i>
-    <header class="project-header">
-      <div class="project-number" data-glitch>05</div>
-      <div class="project-meta" data-reveal-children>
-        <div class="project-type">Course Project</div>
-        <h3 class="project-name">Student Attendance System</h3>
-        <div class="project-subtitle">Fingerprint Biometric Attendance with RFID &amp; Bluetooth</div>
-        <div class="project-role">Role · Co-Developer</div>
-        <div class="tags"><span class="tag">Arduino</span><span class="tag">Fingerprint Sensor</span><span class="tag">RFID</span><span class="tag">SD Logging</span><span class="tag">Bluetooth</span></div>
-      </div>
-    </header>
-
-    <div class="project-body">
-      <p class="project-summary" data-reveal>An automated attendance system using an Arduino, fingerprint sensor, and RFID reader to replace manual tracking. Teachers authenticate via RFID to open a 20-minute scanning window for students, with attendance data logged to an SD card and reports sent wirelessly via Bluetooth.</p>
-
-      <div class="contributions" data-reveal>
-        <h4 class="block-label">Key Contributions</h4>
-        <ul class="contribution-list" data-reveal-children>
-          <li><span class="bullet-lead">Hardware Integration.</span> Developed a biometric attendance system by integrating an Arduino microcontroller, fingerprint sensor, RFID reader, LCD display, and Bluetooth modules into a single embedded platform.</li>
-          <li><span class="bullet-lead">Circuit Validation.</span> Designed and validated hardware circuitry to ensure reliable operation and data accuracy across all sensors.</li>
-          <li><span class="bullet-lead">Embedded Software.</span> Implemented embedded software algorithms for real-time fingerprint recognition and automated attendance logging to SD card with wireless reporting.</li>
-        </ul>
-      </div>
-
-      <div class="docs-block" data-reveal>
-        <h4 class="block-label">Documents &amp; Videos</h4>
-        <div class="doc-links" data-reveal-children>
-          <a class="doc-link" href="https://drive.google.com/file/d/1hEUrgzzb-zzFDkf6NMYIE6i_Zc22VmhU/view?usp=sharing" target="_blank" rel="noopener">Project Document (Google Drive) <span class="arrow">↗</span></a>
-        </div>
-      </div>
-    </div>
-  </article>
-
+<section class="wrap contact" id="contact" data-section>
+  <div class="sec-head"><h2>Contact</h2><p>Open to software test, validation and embedded engineering roles.</p></div>
+  <a class="mail" href="mailto:abdurrahmanyusuf269@gmail.com">abdurrahmanyusuf269@gmail.com</a>
+  <dl class="reach">
+    <div><dt>Phone</dt><dd><a href="tel:+905522653153">+90 552 265 31 53</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abdurrahman-yusuf/" target="_blank" rel="noopener noreferrer">linkedin.com/in/abdurrahman-yusuf<svg class="ex" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a></dd></div>
+  </dl>
 </section>
 </main>
+<footer class="wrap foot"><span>© 2026 Abdurrahman Yusuf</span><a href="#top">Back to top ↑</a></footer>
 
-<footer id="eof" data-sec="EOF">
-  <div class="foot-term"><span class="prompt">abdurrahman@yusuf</span>:~$&nbsp;<span id="foot-type" data-text="./portfolio --built-end-to-end && echo OK"></span><span class="caret"></span></div>
-  <div>&copy; 2026 &nbsp; <span class="foot-name">Abdurrahman Yusuf</span> &nbsp; &middot; &nbsp; Built &amp; designed end-to-end.</div>
-</footer>
-
+<dialog id="lb" aria-label="Figures">
+  <div class="lb-in">
+    <button class="lb-x" type="button" data-lb="close" aria-label="Close">✕</button>
+    <img alt="">
+    <div class="lb-bar"><button type="button" data-lb="prev" aria-label="Previous">←</button><p><span class="lb-n"></span><span class="lb-c"></span></p><button type="button" data-lb="next" aria-label="Next">→</button></div>
+  </div>
+</dialog>
 <script src="js/main.js" defer></script>
 </body>
 </html>
