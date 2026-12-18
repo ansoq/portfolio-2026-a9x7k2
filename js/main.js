@@ -20,14 +20,6 @@
     secs.forEach(function(s){so.observe(s)});
   }
 
-  // show more
-  document.querySelectorAll("[data-more]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var g=b.closest(".gallery"),open=g.classList.toggle("open");
-      b.setAttribute("aria-expanded",open);b.textContent=open?b.dataset.lessLabel:b.dataset.moreLabel;
-    });
-  });
-
   // lightbox
   var lb=document.getElementById("lb");if(!lb||!lb.showModal)return;
   var img=lb.querySelector("img"),cap=lb.querySelector(".lb-c"),num=lb.querySelector(".lb-n");
