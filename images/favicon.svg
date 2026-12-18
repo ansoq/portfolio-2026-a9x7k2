@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<style>:root{--bg:#15140f;--fg:#f5f3ee;--dot:#e58b62}@media (prefers-color-scheme:dark){:root{--bg:#efede6;--fg:#15140f;--dot:#9a3d1a}}</style>
+<rect width="64" height="64" rx="14" style="fill:var(--bg)"/>
+<path d="M13.24 34.91V33.48H23.46V34.91ZM27.56 41 29.83 41.84V42.43H21.65V41.84L24.27 41.03L17.3 24.51L18.19 24.49L11.68 41.02L14.18 41.84V42.43H7.68V41.84L10.01 41.01L17.96 21.57H19.24Z M30.93 23.26 28.68 22.42V21.83H37.21V22.42L34.66 23.23L41.21 32.68L40.24 32.66L45.57 23.24L43.07 22.42V21.83H49.61V22.42L47.31 23.24L41.21 33.31V41.04L43.6 41.84V42.43H35.72V41.84L38.11 41.04V33.4Z" style="fill:var(--fg)"/>
+<circle cx="54.03" cy="40.14" r="2.29" style="fill:var(--dot)"/>
+</svg>
